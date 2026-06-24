@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Firmware Template Generator</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#0f172a;
+color:white;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:#1e293b;
+padding:30px;
+border-radius:20px;
+}
+
+h1{
+margin-bottom:25px;
+text-align:center;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:20px;
+}
+
+.field{
+display:flex;
+flex-direction:column;
+}
+
+label{
+margin-bottom:8px;
+}
+
+input,select,textarea{
+padding:12px;
+border:none;
+border-radius:10px;
+background:#334155;
+color:white;
+}
+
+textarea{
+min-height:120px;
+resize:vertical;
+}
+
+button{
+margin-top:20px;
+padding:14px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-size:16px;
+}
+
+.generate{
+background:#2563eb;
+color:white;
+}
+
+.copy{
+background:#16a34a;
+color:white;
+}
+
+.output{
+margin-top:25px;
+}
+
+pre{
+background:black;
+padding:20px;
+border-radius:10px;
+overflow:auto;
+white-space:pre-wrap;
+}
+
+@media(max-width:700px){
+
+.grid{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Firmware Template Generator</h1>
+
+<div class="grid">
+
+<div class="field">
+<label>Project Name</label>
+<input id="project" placeholder="Monitoring System">
+</div>
+
+<div class="field">
+<label>Device Name</label>
+<input id="device" placeholder="ESP32 Gateway">
+</div>
+
+<div class="field">
+<label>Microcontroller</label>
+<select id="mcu">
+<option>ESP32</option>
+<option>STM32</option>
+<option>Arduino UNO</option>
+<option>Raspberry Pi Pico</option>
+<option>ATmega328P</option>
+</select>
+</div>
+
+<div class="field">
+<label>Communication</label>
+<select id="comm">
+<option>MQTT</option>
+<option>HTTP</option>
+<option>UART</option>
+<option>CAN</option>
+<option>I2C</option>
+<option>SPI</option>
+</select>
+</div>
+
+</div>
+
+<div class="field" style="margin-top:20px">
+<label>Sensors</label>
+<input id="sensor"
+placeholder="Temperature, Humidity, Voltage">
+</div>
+
+<div class="field" style="margin-top:20px">
+<label>Firmware Version</label>
+<input id="version" value="v1.0.0">
+</div>
+
+<button class="generate"
+onclick="generateFirmware()">
+Generate Template
+</button>
+
+<div class="output">
+
+<h2 style="margin-top:30px">
+Generated Firmware
+</h2>
+
+<pre id="result">
+Template will appear here...
+</pre>
+
+<button class="copy"
+onclick="copyText()">
+Copy Template
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function generateFirmware(){
+
+let project=
+document.getElementById("project").value;
+
+let device=
+document.getElementById("device").value;
+
+let mcu=
+document.getElementById("mcu").value;
+
+let comm=
+document.getElementById("comm").value;
+
+let sensors=
+document.getElementById("sensor").value;
+
+let version=
+document.getElementById("version").value;
+
+let template=
+`//---------------------------------
+PROJECT : ${project}
+
+DEVICE : ${device}
+
+MCU : ${mcu}
+
+COMMUNICATION : ${comm}
+
+VERSION : ${version}
+//---------------------------------
+
+#include <stdio.h>
+
+void initHardware(){
+
+// GPIO Init
+
+}
+
+// Sensors
+${sensors}
+
+// Communication
+void setupCommunication(){
+
+// ${comm} Init
+
+}
+
+// Main
+int main(){
+
+initHardware();
+
+setupCommunication();
+
+while(1){
+
+// Read Sensors
+
+// Process Data
+
+// Send Data
+
+}
+
+return 0;
+
+}
+`;
+
+document
+.getElementById("result")
+.textContent=template;
+
+}
+
+function copyText(){
+
+let txt=
+document
+.getElementById("result")
+.textContent;
+
+navigator
+.clipboard
+.writeText(txt);
+
+alert("Template Copied");
+
+}
+
+</script>
+
+</body>
+</html>
